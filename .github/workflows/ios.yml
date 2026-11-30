@@ -56,6 +56,30 @@ jobs:
             2>&1 | tee release.log | grep -E "error:|warning:|\*\* " || true
           grep -q "\*\* BUILD SUCCEEDED \*\*" release.log
 
+      - name: Build unsigned IPA (for sideloading without a Mac)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Steady.xcodeproj \
+            -scheme Steady \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/Steady.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee archive.log | grep -E "error:|\*\* " || true
+          grep -q "\*\* ARCHIVE SUCCEEDED \*\*" archive.log
+          mkdir -p build/Payload
+          cp -R build/Steady.xcarchive/Products/Applications/Steady.app build/Payload/
+          (cd build && zip -qry Steady-unsigned.ipa Payload)
+          ls -lh build/Steady-unsigned.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Steady-unsigned-ipa
+          path: build/Steady-unsigned.ipa
+          retention-days: 30
+
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
