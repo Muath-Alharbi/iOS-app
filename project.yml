@@ -1,0 +1,58 @@
+# Optional: regenerate the Xcode project with XcodeGen (`brew install xcodegen && xcodegen`).
+# The committed Steady.xcodeproj already works; this is a fallback for older Xcode versions.
+name: Steady
+options:
+  bundleIdPrefix: com.personal
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+targets:
+  Steady:
+    type: application
+    platform: iOS
+    sources:
+      - path: Steady
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.steady
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Steady-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Steady
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Steady uses Face ID to keep your private entries locked.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
+        ENABLE_PREVIEWS: YES
+  SteadyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SteadyTests
+    dependencies:
+      - target: Steady
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.steady.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Steady:
+    build:
+      targets:
+        Steady: all
+        SteadyTests: [test]
+    test:
+      targets:
+        - SteadyTests
